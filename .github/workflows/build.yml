@@ -20,17 +20,19 @@ jobs:
           distribution: "temurin"
           cache: "gradle"
 
-      - name: Setup Gradle Wrapper if missing
+      - name: Setup Gradle 9.5 Wrapper
         working-directory: DustyAI
         run: |
           if [ ! -f "./gradlew" ]; then
-            gradle wrapper --gradle-version 8.13 --distribution-type bin
+            gradle wrapper --gradle-version 9.5 --distribution-type bin
+          else
+            ./gradlew wrapper --gradle-version 9.5 --distribution-type bin
           fi
           chmod +x ./gradlew
 
       - name: Build Debug APK
         working-directory: DustyAI
-        run: ./gradlew assembleDebug
+        run: ./gradlew assembleDebug --stacktrace
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
